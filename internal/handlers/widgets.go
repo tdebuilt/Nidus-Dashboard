@@ -47,7 +47,7 @@ func (h *WidgetsHandler) ListByCategory(w http.ResponseWriter, r *http.Request) 
 	}
 	if cat == nil {
 		slog.Warn("widgets: category not found", "category_id", categoryID)
-		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: "category not found"})
+		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: msgCategoryNotFound})
 		return
 	}
 
@@ -96,7 +96,7 @@ func (h *WidgetsHandler) Create(w http.ResponseWriter, r *http.Request) {
 	}
 	if cat == nil {
 		slog.Warn("widgets: category not found for create", "category_id", categoryID)
-		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: "category not found"})
+		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: msgCategoryNotFound})
 		return
 	}
 

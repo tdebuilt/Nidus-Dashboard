@@ -35,7 +35,7 @@ func (h *DockerHandler) ContainerStatsAll(w http.ResponseWriter, r *http.Request
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("docker_stats: Portainer not available for stats", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 
@@ -95,7 +95,7 @@ func (h *DockerHandler) CheckUpdates(w http.ResponseWriter, r *http.Request) {
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("docker_stats: Portainer not available for updates check", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 

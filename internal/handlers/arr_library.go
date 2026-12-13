@@ -28,7 +28,7 @@ func (h *ArrHandler) GetLibrary(w http.ResponseWriter, r *http.Request) {
 
 	client, err := h.getArrClient(r.Context(), serviceType)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: "connection error"})
+		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: msgConnectionError})
 		return
 	}
 	if client == nil {
@@ -81,7 +81,7 @@ func (h *ArrHandler) GetEpisodes(w http.ResponseWriter, r *http.Request) {
 
 	client, err := h.getArrClient(r.Context(), serviceSonarr)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: "connection error"})
+		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: msgConnectionError})
 		return
 	}
 	if client == nil {

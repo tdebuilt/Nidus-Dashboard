@@ -48,7 +48,7 @@ func (h *AuthHandler) decryptTOTPSecret(ctx context.Context, secret string) (str
 func (h *AuthHandler) TOTPGenerate(w http.ResponseWriter, r *http.Request) {
 	user, err := h.getUserFromJWT(r)
 	if err != nil || user == nil {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
 		return
 	}
 	if user.TOTPEnabled {
@@ -129,7 +129,7 @@ func generateQRBase64(key *otp.Key) (string, error) {
 func (h *AuthHandler) TOTPEnable(w http.ResponseWriter, r *http.Request) {
 	user, err := h.getUserFromJWT(r)
 	if err != nil || user == nil {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
 		return
 	}
 	if user.TOTPEnabled {
@@ -199,7 +199,7 @@ func (h *AuthHandler) validateTOTPCode(ctx context.Context, encryptedSecret, cod
 func (h *AuthHandler) TOTPDisable(w http.ResponseWriter, r *http.Request) {
 	user, err := h.getUserFromJWT(r)
 	if err != nil || user == nil {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
 		return
 	}
 

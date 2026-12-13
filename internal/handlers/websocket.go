@@ -45,7 +45,7 @@ func (h *WebSocketHandler) newUpgrader() ws.Upgrader {
 func (h *WebSocketHandler) HandleWS(w http.ResponseWriter, r *http.Request) {
 	userID, err := h.authenticateWS(r)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
 		return
 	}
 

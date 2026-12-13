@@ -50,7 +50,7 @@ func (h *DockerHandler) ContainerAction(w http.ResponseWriter, r *http.Request) 
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("docker_actions: Portainer not available for container action", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 
@@ -105,7 +105,7 @@ func (h *DockerHandler) RecreateContainer(w http.ResponseWriter, r *http.Request
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("docker_actions: Portainer not available for recreate", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 
@@ -170,7 +170,7 @@ func (h *DockerHandler) StackAction(w http.ResponseWriter, r *http.Request) {
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("docker_actions: Portainer not available for stack action", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 
@@ -265,7 +265,7 @@ func (h *DockerHandler) UpdateStack(w http.ResponseWriter, r *http.Request) {
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("docker_actions: Portainer not available for stack update", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 

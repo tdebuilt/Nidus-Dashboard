@@ -179,7 +179,7 @@ func (h *DockerHandler) ListContainers(w http.ResponseWriter, r *http.Request) {
 	client, err := h.getPortainerClient(r.Context())
 	if err != nil {
 		slog.Error("docker getPortainerClient failed", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Portainer not available"})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgPortainerUnavailable})
 		return
 	}
 	if client == nil {

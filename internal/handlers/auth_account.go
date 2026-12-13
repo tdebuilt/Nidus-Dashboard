@@ -17,7 +17,7 @@ import (
 func (h *AuthHandler) UpdateAccount(w http.ResponseWriter, r *http.Request) {
 	user, err := h.getUserFromJWT(r)
 	if err != nil || user == nil {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
 		return
 	}
 

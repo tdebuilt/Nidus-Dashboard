@@ -106,7 +106,7 @@ func (h *CategoriesHandler) Get(w http.ResponseWriter, r *http.Request) {
 	}
 	if cat == nil {
 		slog.Warn("categories: category not found", "id", id)
-		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: "category not found"})
+		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: msgCategoryNotFound})
 		return
 	}
 
@@ -157,7 +157,7 @@ func (h *CategoriesHandler) Update(w http.ResponseWriter, r *http.Request) {
 	}
 	if cat == nil {
 		slog.Warn("categories: category not found for update", "id", id)
-		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: "category not found"})
+		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: msgCategoryNotFound})
 		return
 	}
 
@@ -192,7 +192,7 @@ func (h *CategoriesHandler) Delete(w http.ResponseWriter, r *http.Request) {
 	}
 	if !deleted {
 		slog.Warn("categories: category not found for deletion", "id", id)
-		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: "category not found"})
+		writeJSON(w, http.StatusNotFound, models.ErrorResponse{Error: msgCategoryNotFound})
 		return
 	}
 
