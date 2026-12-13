@@ -120,3 +120,33 @@ jobs:
           name: playwright-report
           path: web/playwright-report/
           retention-days: 7
+
+  # The release workflow only builds the image: check here that it starts and
+  # that an installation of the published version upgrades with its account.
+  test-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the image
+        run: docker build --build-arg VERSION=ci -t nidus:ci .
+      - name: Upgrade from the published image
+        run: |
+          start() {
+            docker rm -f nidus >/dev/null 2>&1 || true
+            docker run -d --name nidus -p 3777:3777 -v nidus-data:/data "$1"
+            for _ in $(seq 30); do
+              curl -fs http://localhost:3777/api/health && return
+              sleep 2
+            done
+            docker logs nidus
+            return 1
+          }
+          post() {
+            curl -fsS -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' \
+              -d '{"username":"ci","password":"upgrade-check"}' "http://localhost:3777/api/auth/$1"
+          }
+          start "ghcr.io/tdebuilt/nidus-dashboard:latest"
+          post setup
+          start nidus:ci
+          post login
+          docker logs nidus

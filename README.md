@@ -98,7 +98,7 @@ Environment variables, ports, `config.yaml` and reverse proxy: see the
 | **System** | Linux /proc | Host CPU, RAM, disk, uptime |
 | **Finance** | Market data API | Stock ticker, price tracking |
 | **App links** | HTTP | Bookmarks with health checks and favicons |
-| **SSH terminal** (0.3 beta) | SSH via WebSocket | Interactive terminal, command snippets |
+| **SSH terminal** | SSH via WebSocket | Interactive terminal, command snippets (editors and admins) |
 
 Everything is set up from the interface, in the setup wizard or in the settings.
 

@@ -37,7 +37,7 @@ run_go_checks() {
     -v nidus-gomodcache:/go/pkg/mod \
     -v nidus-gocache:/root/.cache \
     -w /app \
-    golangci/golangci-lint:v2.11.4 \
+    golangci/golangci-lint:v2.16.0 \
     sh -c 'golangci-lint run && go test ./...'
 }
 

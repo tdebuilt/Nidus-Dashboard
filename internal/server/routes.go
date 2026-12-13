@@ -234,6 +234,10 @@ func registerEditorRoutes(r chi.Router, srv *Server, db *database.DB) {
 	r.Post("/qbittorrent/torrents/resume-all", qbtHandler.ResumeAllTorrents)
 	r.Post("/qbittorrent/torrents/pause-all", qbtHandler.PauseAllTorrents)
 	r.Post("/qbittorrent/torrents/cleanup", qbtHandler.CleanupCompleted)
+
+	// A shell is a write action: viewers must not reach it
+	terminalHandler := &handlers.TerminalHandler{DB: db, Cache: srv.ServiceCache}
+	r.Get("/terminal/ws", terminalHandler.HandleWS)
 }
 
 func registerAdminRoutes(r chi.Router, srv *Server, db *database.DB) {

@@ -220,6 +220,9 @@ func (h *TerminalHandler) loadTerminalConfig(ctx context.Context, widgetID int64
 	if err != nil {
 		return terminalConfig{}, fmt.Errorf("widget not found: %w", err)
 	}
+	if widget.Type != terminalWidgetType {
+		return terminalConfig{}, errors.New("this widget is not a terminal")
+	}
 
 	var cfg terminalConfig
 	if err := json.Unmarshal([]byte(widget.Config), &cfg); err != nil {
@@ -229,7 +232,7 @@ func (h *TerminalHandler) loadTerminalConfig(ctx context.Context, widgetID int64
 		return terminalConfig{}, errors.New("SSH host and username required")
 	}
 	if cfg.Port == 0 {
-		cfg.Port = 22
+		cfg.Port = defaultSSHPort
 	}
 
 	if err := h.maybeDecryptPassword(ctx, widget.Config, &cfg); err != nil {

@@ -7,9 +7,9 @@ COPY web/ ./
 RUN npm run build
 
 # Stage 2: Build Go binary
-FROM golang:1.24-alpine AS backend
+FROM golang:1.27-alpine AS backend
 WORKDIR /app
-RUN go install github.com/swaggo/swag/cmd/swag@latest
+RUN go install github.com/swaggo/swag/cmd/swag@v1.16.4
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
@@ -19,7 +19,7 @@ ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -ldflags="-s -w -X main.Version=${VERSION}" -o nidus ./cmd/nidus/
 
 # Stage 3: Final image
-FROM alpine:3.20
+FROM alpine:3.25
 ARG TARGETARCH=amd64
 ARG GO2RTC_VERSION=1.9.9
 RUN apk add --no-cache ca-certificates su-exec \

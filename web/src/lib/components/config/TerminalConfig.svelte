@@ -53,6 +53,14 @@
     onchange?.(JSON.stringify(cfg))
   }
 
+  // The stored password only goes to the server it was typed for: pointing the
+  // widget elsewhere asks for it again (the server refuses to reuse it).
+  function emitTarget() {
+    const moved = host !== initial.host || port !== initial.port || username !== initial.username
+    if (moved && password === '***') password = ''
+    emit()
+  }
+
   function addSnippet() {
     if (!newLabel.trim() || !newCommand.trim()) return
     snippets = [...snippets, { label: newLabel.trim(), command: newCommand.trim() }]
@@ -73,7 +81,7 @@
       <label for="terminal-host" class="block text-sm text-[var(--color-text-secondary)]">
         {$t('terminal.connHost')}
       </label>
-      <input id="terminal-host" type="text" bind:value={host} oninput={emit}
+      <input id="terminal-host" type="text" bind:value={host} oninput={emitTarget}
         placeholder="192.168.1.100" class={inputClass} />
     </div>
     <div>
@@ -81,7 +89,7 @@
         {$t('terminal.connPort')}
       </label>
       <input id="terminal-port" type="number" min="1" max="65535"
-        bind:value={port} oninput={emit} class={inputClass} />
+        bind:value={port} oninput={emitTarget} class={inputClass} />
     </div>
   </div>
 
@@ -90,7 +98,7 @@
       <label for="terminal-user" class="block text-sm text-[var(--color-text-secondary)]">
         {$t('settings.username')}
       </label>
-      <input id="terminal-user" type="text" bind:value={username} oninput={emit}
+      <input id="terminal-user" type="text" bind:value={username} oninput={emitTarget}
         class={inputClass} />
     </div>
     <div>

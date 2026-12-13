@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.3.0] - Unreleased
+
+Everything in the 0.3.0 betas below, plus:
+
+### Security
+- **SSH terminal limited to editors and admins**: in the betas, a viewer could open a shell on the configured host
+- **SSH password tied to its server**: changing the host, port or username of a terminal widget now asks for the password again, instead of sending the stored one to the new server
+- A terminal widget is refused if its password cannot be encrypted; it used to be stored in clear text
+- API responses never include the encrypted SSH password
+- Docker image built with Go 1.27 on Alpine 3.25
+
+### Infrastructure
+- The test workflow builds the Docker image and upgrades an installation of the published version
+- E2E tests pinned to Ubuntu 24.04
+
+### Known limitations
+- The SSH terminal does not check the host key of the server: use it on a network you trust
+
 ## [0.3.0-beta.8] - 2026-04-09
 
 ### Added
