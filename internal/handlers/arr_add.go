@@ -30,7 +30,7 @@ func (h *ArrHandler) GetQualityProfiles(w http.ResponseWriter, r *http.Request) 
 
 	client, err := h.getArrClient(r.Context(), serviceType)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: msgConnectionError})
+		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: "connection error"})
 		return
 	}
 	if client == nil {
@@ -64,7 +64,7 @@ func (h *ArrHandler) GetRootFolders(w http.ResponseWriter, r *http.Request) {
 
 	client, err := h.getArrClient(r.Context(), serviceType)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: msgConnectionError})
+		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: "connection error"})
 		return
 	}
 	if client == nil {
@@ -98,7 +98,7 @@ func (h *ArrHandler) LookupMedia(w http.ResponseWriter, r *http.Request) {
 
 	client, err := h.getArrClient(r.Context(), serviceType)
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: msgConnectionError})
+		writeJSON(w, http.StatusInternalServerError, models.ErrorResponse{Error: "connection error"})
 		return
 	}
 	if client == nil {

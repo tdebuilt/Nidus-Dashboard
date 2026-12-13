@@ -71,7 +71,7 @@ func (h *ArrHandler) fetchServiceOverview(ctx context.Context, serviceType strin
 
 	client, err := h.getArrClient(ctx, serviceType)
 	if err != nil {
-		overview.Error = msgConnectionError
+		overview.Error = "connection error"
 		return overview
 	}
 	if client == nil {
@@ -82,7 +82,7 @@ func (h *ArrHandler) fetchServiceOverview(ctx context.Context, serviceType strin
 	status, err := client.GetSystemStatus(ctx)
 	if err != nil {
 		if errors.Is(err, arr.ErrAuth) {
-			overview.Error = msgAuthenticationFailed
+			overview.Error = "authentication_failed"
 			return overview
 		}
 	} else {

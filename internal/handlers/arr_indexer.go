@@ -17,7 +17,7 @@ func (h *ArrHandler) GetProwlarrIndexers(w http.ResponseWriter, r *http.Request)
 
 	client, err := h.getArrClient(r.Context(), "prowlarr")
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": msgConnectionError})
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "connection error"})
 		return
 	}
 	if client == nil {
@@ -46,7 +46,7 @@ func (h *ArrHandler) TestProwlarrIndexer(w http.ResponseWriter, r *http.Request)
 
 	client, err := h.getArrClient(r.Context(), "prowlarr")
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": msgConnectionError})
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "connection error"})
 		return
 	}
 	if client == nil {

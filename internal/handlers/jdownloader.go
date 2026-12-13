@@ -94,7 +94,7 @@ func (h *JDownloaderHandler) GetQueue(w http.ResponseWriter, r *http.Request) {
 		slog.Error("jdownloader: failed to fetch queue", "error", err)
 		if errors.Is(err, jdownloader.ErrAuth) {
 			h.Cache.Invalidate("jd:client")
-			writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgAuthenticationFailed})
+			writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "authentication_failed"})
 			return
 		}
 		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "failed to fetch queue"})
@@ -152,7 +152,7 @@ func (h *JDownloaderHandler) AddLinks(w http.ResponseWriter, r *http.Request) {
 	client, err := h.getJDClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("jdownloader: not available for AddLinks", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgJDownloaderUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "JDownloader not available"})
 		return
 	}
 
@@ -179,7 +179,7 @@ func (h *JDownloaderHandler) StartQueue(w http.ResponseWriter, r *http.Request) 
 	client, err := h.getJDClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("jdownloader: not available for StartQueue", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgJDownloaderUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "JDownloader not available"})
 		return
 	}
 
@@ -206,7 +206,7 @@ func (h *JDownloaderHandler) CleanupFinished(w http.ResponseWriter, r *http.Requ
 	client, err := h.getJDClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("jdownloader: not available for CleanupFinished", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgJDownloaderUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "JDownloader not available"})
 		return
 	}
 
@@ -234,7 +234,7 @@ func (h *JDownloaderHandler) PauseQueue(w http.ResponseWriter, r *http.Request) 
 	client, err := h.getJDClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("jdownloader: not available for PauseQueue", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgJDownloaderUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "JDownloader not available"})
 		return
 	}
 

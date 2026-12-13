@@ -87,7 +87,7 @@ func (h *TransmissionHandler) ListTorrents(w http.ResponseWriter, r *http.Reques
 	if err != nil {
 		slog.Error("transmission: failed to fetch torrents", "error", err)
 		if errors.Is(err, transmission.ErrAuth) {
-			writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgAuthenticationFailed})
+			writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "authentication_failed"})
 			return
 		}
 		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "failed to fetch torrents"})
@@ -142,7 +142,7 @@ func (h *TransmissionHandler) AddTorrent(w http.ResponseWriter, r *http.Request)
 	client, err := h.getTransmissionClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("transmission: not available for AddTorrent", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgTransmissionUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Transmission not available"})
 		return
 	}
 
@@ -181,7 +181,7 @@ func (h *TransmissionHandler) StartTorrent(w http.ResponseWriter, r *http.Reques
 	client, err := h.getTransmissionClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("transmission: not available for StartTorrent", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgTransmissionUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Transmission not available"})
 		return
 	}
 
@@ -215,7 +215,7 @@ func (h *TransmissionHandler) StopTorrent(w http.ResponseWriter, r *http.Request
 	client, err := h.getTransmissionClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("transmission: not available for StopTorrent", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgTransmissionUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Transmission not available"})
 		return
 	}
 
@@ -242,7 +242,7 @@ func (h *TransmissionHandler) StartAllTorrents(w http.ResponseWriter, r *http.Re
 	client, err := h.getTransmissionClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("transmission: not available for StartAll", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgTransmissionUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Transmission not available"})
 		return
 	}
 
@@ -269,7 +269,7 @@ func (h *TransmissionHandler) StopAllTorrents(w http.ResponseWriter, r *http.Req
 	client, err := h.getTransmissionClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("transmission: not available for StopAll", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgTransmissionUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Transmission not available"})
 		return
 	}
 
@@ -296,7 +296,7 @@ func (h *TransmissionHandler) CleanupCompleted(w http.ResponseWriter, r *http.Re
 	client, err := h.getTransmissionClient(r.Context())
 	if err != nil || client == nil {
 		slog.Error("transmission: not available for CleanupCompleted", "error", err)
-		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgTransmissionUnavailable})
+		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "Transmission not available"})
 		return
 	}
 

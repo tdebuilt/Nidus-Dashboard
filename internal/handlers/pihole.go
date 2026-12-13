@@ -82,7 +82,7 @@ func (h *PiholeHandler) GetStats(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		slog.Error("pihole: failed to fetch stats", "error", err)
 		if errors.Is(err, pihole.ErrAuth) {
-			writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: msgAuthenticationFailed})
+			writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "authentication_failed"})
 			return
 		}
 		writeJSON(w, http.StatusBadGateway, models.ErrorResponse{Error: "failed to fetch stats"})

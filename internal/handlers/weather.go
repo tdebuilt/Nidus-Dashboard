@@ -30,7 +30,7 @@ type WeatherHandler struct {
 // @Router /weather [get]
 // @Security BearerAuth
 func (h *WeatherHandler) GetWeather(w http.ResponseWriter, r *http.Request) {
-	apiKey := r.URL.Query().Get(credentialAPIKey)
+	apiKey := r.URL.Query().Get("apikey")
 	if apiKey == "" {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "missing apikey"})
 		return

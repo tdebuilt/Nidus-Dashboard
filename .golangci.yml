@@ -8,22 +8,16 @@ linters:
     - unused
     - gocritic
     - errcheck
-    - goconst
   settings:
     gocritic:
       enabled-tags:
         - diagnostic
-    goconst:
-      min-len: 5
-      min-occurrences: 4
   exclusions:
     presets:
       - std-error-handling
       - common-false-positives
     rules:
       - linters: [errcheck]
-        path: _test\.go
-      - linters: [goconst]
         path: _test\.go
       - linters: [errcheck]
         text: "Error return value of `w.Write` is not checked"

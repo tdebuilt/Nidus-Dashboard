@@ -99,7 +99,7 @@ func (h *SettingsHandler) Update(w http.ResponseWriter, r *http.Request) {
 func (h *UserPreferencesHandler) GetPreferences(w http.ResponseWriter, r *http.Request) {
 	userID, ok := nidusmw.GetUserID(r.Context())
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
 		return
 	}
 
@@ -128,7 +128,7 @@ func (h *UserPreferencesHandler) GetPreferences(w http.ResponseWriter, r *http.R
 func (h *UserPreferencesHandler) UpdatePreferences(w http.ResponseWriter, r *http.Request) {
 	userID, ok := nidusmw.GetUserID(r.Context())
 	if !ok {
-		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: msgAuthenticationRequired})
+		writeJSON(w, http.StatusUnauthorized, models.ErrorResponse{Error: "authentication required"})
 		return
 	}
 
