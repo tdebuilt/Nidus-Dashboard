@@ -21,6 +21,10 @@ Environment variables:
 | `NIDUS_PORT` | `3777` | Server port |
 | `NIDUS_DB_PATH` | `/data/nidus.db` | Database file path |
 | `NIDUS_BASE_URL` | `http://localhost:3777` | Public URL |
+| `NIDUS_ENABLE_DOCS` | `false` | Swagger UI at `/api/docs/` |
+
+Port `3777` serves the interface and the API. Port `1984` is the go2rtc API for camera streaming, managed
+internally. The `/data` volume holds the SQLite database, the configuration and the encryption keys: back it up.
 
 You can also mount a `config.yaml` file:
 
