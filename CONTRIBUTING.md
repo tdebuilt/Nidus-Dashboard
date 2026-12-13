@@ -220,6 +220,8 @@ On first visit (no stored preference), Nidus detects the browser language and se
 - **UI language**: French by default — all user-facing strings go through i18n
 - **Backend**: Go standard formatting (`go fmt`), packages in `internal/`
 - **Frontend**: Svelte 5 (runes: `$state`, `$derived`, `$effect`), Tailwind CSS with CSS variables
+- **Size limits**: Go functions under 50 lines and files under 400; TypeScript functions under 40 lines, files under 250; Svelte components under 300
+- **Nesting**: 3 levels at most in Go, 4 in the frontend; prefer guard clauses and early returns
 - **Tests**: `*_test.go` for Go, `*.test.ts` for Svelte (vitest + testing-library), `*.spec.ts` for E2E (Playwright)
 
 ## Commit messages

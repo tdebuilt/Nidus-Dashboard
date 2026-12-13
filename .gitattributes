@@ -1,7 +1,6 @@
 # Exclude files not needed in release archives (git archive / GitHub tarball)
 
 # Documentation & project management
-PLAN.md         export-ignore
 SPEC.md         export-ignore
 README.md       export-ignore
 
