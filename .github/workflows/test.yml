@@ -79,7 +79,8 @@ jobs:
       - run: cd web && npm test -- --run
 
   test-e2e:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright only supports the Ubuntu releases it knows
+    runs-on: ubuntu-24.04
     needs: [load-versions, test-backend]
     steps:
       - uses: actions/checkout@v6
@@ -99,7 +100,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('web/package-lock.json') }}
+          key: playwright-ubuntu-24.04-${{ hashFiles('web/package-lock.json') }}
       - name: Install Playwright
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: cd web && npx playwright install --with-deps chromium
@@ -119,19 +120,3 @@ jobs:
           name: playwright-report
           path: web/playwright-report/
           retention-days: 7
-
-  notify:
-    runs-on: ubuntu-latest
-    needs: [test-backend, test-frontend, test-e2e]
-    if: failure()
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout: .github/actions
-          sparse-checkout-cone-mode: false
-      - uses: ./.github/actions/gotify
-        with:
-          title: 'Tests FAILED on ${{ github.ref_name }}'
-          message: 'Tests failed on branch ${{ github.ref_name }}. Check: github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
-          priority: '8'
-          token: ${{ secrets.GOTIFY_TOKEN }}

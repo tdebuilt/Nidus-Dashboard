@@ -214,34 +214,3 @@ jobs:
         with:
           files: artifacts/**/*
           tag_name: ${{ env.TAG }}
-
-  notify-success:
-    runs-on: ubuntu-latest
-    needs: [release-binaries]
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout: .github/actions
-          sparse-checkout-cone-mode: false
-      - uses: ./.github/actions/gotify
-        with:
-          title: 'Desktop ${{ env.TAG }}'
-          message: 'Desktop builds attached to release successfully'
-          priority: '5'
-          token: ${{ secrets.GOTIFY_TOKEN }}
-
-  notify-failure:
-    runs-on: ubuntu-latest
-    needs: [build-frontend, build-go, build-tauri, release-binaries]
-    if: failure()
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout: .github/actions
-          sparse-checkout-cone-mode: false
-      - uses: ./.github/actions/gotify
-        with:
-          title: 'Desktop ${{ env.TAG }} FAILED'
-          message: 'Desktop build failed. Check: github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
-          priority: '8'
-          token: ${{ secrets.GOTIFY_TOKEN }}
