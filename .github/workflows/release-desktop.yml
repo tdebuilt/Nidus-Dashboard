@@ -149,7 +149,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: ubuntu-latest
+          - platform: ubuntu-24.04 # older glibc: the app runs on more systems
             triple: x86_64-unknown-linux-gnu
           - platform: macos-latest
             triple: aarch64-apple-darwin
