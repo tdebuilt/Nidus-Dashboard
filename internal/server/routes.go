@@ -38,9 +38,9 @@ func getNonce(ctx context.Context) string {
 	return ""
 }
 
-func registerMiddleware(r *chi.Mux, srv *Server, db *database.DB) {
+func registerMiddleware(r *chi.Mux, srv *Server, db *database.DB, trustedProxies []string) {
 	r.Use(middleware.RequestID)
-	r.Use(middleware.RealIP)
+	r.Use(nidusmw.ClientIP(trustedProxies))
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.CleanPath)

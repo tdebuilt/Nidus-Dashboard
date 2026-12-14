@@ -75,7 +75,7 @@ func newAuthRateLimiter() *nidusmw.RateLimiter {
 func New(srv *Server, cfg config.Config, db *database.DB) *chi.Mux {
 	srv.BaseURL = cfg.Server.BaseURL
 	r := chi.NewRouter()
-	registerMiddleware(r, srv, db)
+	registerMiddleware(r, srv, db, cfg.Server.TrustedProxies)
 	go srv.WSHub.Run()
 	registerSwagger(r)
 	r.Route("/api", func(r chi.Router) {

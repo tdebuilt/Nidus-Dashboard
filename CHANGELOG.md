@@ -13,16 +13,19 @@ Everything in the 0.3.0 betas below, plus:
 ### Security
 - **SSH terminal limited to editors and admins**: in the betas, a viewer could open a shell on the configured host
 - **SSH password tied to its server**: changing the host, port or username of a terminal widget now asks for the password again, instead of sending the stored one to the new server
+- **SSH server key checked**: remembered on the first connection; if it changes, the password is not sent. Typing the password again in the widget settings accepts the new key
+- **Login rate limit no longer bypassed**: anyone could forge their address in `X-Forwarded-For`, `X-Real-IP` or `True-Client-IP`
+- Dependencies updated: no known vulnerability left in `npm audit` and `govulncheck` (Go modules used by Nidus)
 - A terminal widget is refused if its password cannot be encrypted; it used to be stored in clear text
 - API responses never include the encrypted SSH password
 - Docker image built with Go 1.27 on Alpine 3.25
 
+### Changed
+- **Behind a reverse proxy, set `NIDUS_TRUSTED_PROXIES`** to its address; otherwise all visitors share one limit of login attempts
+
 ### Infrastructure
 - The test workflow builds the Docker image and upgrades an installation of the published version
 - E2E tests pinned to Ubuntu 24.04
-
-### Known limitations
-- The SSH terminal does not check the host key of the server: use it on a network you trust
 
 ## [0.3.0-beta.8] - 2026-04-09
 

@@ -97,6 +97,23 @@ func (db *DB) GetAllWidgets(ctx context.Context) ([]models.Widget, error) {
 	return widgets, rows.Err()
 }
 
+// ReplaceWidgetConfig changes a widget config only if it still holds the
+// expected value. It returns false when it does not.
+func (db *DB) ReplaceWidgetConfig(ctx context.Context, id int64, expected, config string) (bool, error) {
+	result, err := db.ExecContext(ctx,
+		"UPDATE widgets SET config = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND config = ?",
+		config, id, expected,
+	)
+	if err != nil {
+		return false, fmt.Errorf("replacing widget config: %w", err)
+	}
+	rows, err := result.RowsAffected()
+	if err != nil {
+		return false, fmt.Errorf("getting rows affected: %w", err)
+	}
+	return rows == 1, nil
+}
+
 // UpdateWidget updates a widget's type, title, and config.
 func (db *DB) UpdateWidget(ctx context.Context, id int64, wType, title, config string) (*models.Widget, error) {
 	result, err := db.ExecContext(ctx,

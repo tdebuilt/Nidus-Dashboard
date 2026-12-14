@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 
@@ -43,6 +44,10 @@ type ServerConfig struct {
 	Port        int    `yaml:"port"`
 	BaseURL     string `yaml:"base_url"`
 	BindAddress string `yaml:"bind_address"`
+
+	// TrustedProxies lists the reverse proxies (address or CIDR range) whose
+	// X-Forwarded-For header is believed.
+	TrustedProxies []string `yaml:"trusted_proxies"`
 }
 
 type DatabaseConfig struct {
@@ -78,6 +83,11 @@ func Load(path string) (Config, error) {
 
 	applyEnvOverrides(&cfg)
 
+	cfg.Server.TrustedProxies, err = normalizeProxies(cfg.Server.TrustedProxies)
+	if err != nil {
+		return cfg, fmt.Errorf("invalid config: %w", err)
+	}
+
 	if err := validate(cfg); err != nil {
 		return cfg, fmt.Errorf("invalid config: %w", err)
 	}
@@ -93,6 +103,9 @@ func applyEnvOverrides(cfg *Config) {
 	}
 	if v := os.Getenv("NIDUS_BASE_URL"); v != "" {
 		cfg.Server.BaseURL = v
+	}
+	if v := os.Getenv("NIDUS_TRUSTED_PROXIES"); v != "" {
+		cfg.Server.TrustedProxies = strings.Split(v, ",")
 	}
 	if v := os.Getenv("NIDUS_DB_PATH"); v != "" {
 		cfg.Database.Path = v

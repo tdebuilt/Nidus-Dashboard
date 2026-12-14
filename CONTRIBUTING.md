@@ -8,7 +8,7 @@ Thanks for your interest in contributing! Whether it's a bug fix, new widget, tr
 
 - **Node.js 24+** and **npm** — for the Svelte frontend
 - **Docker** — for Go builds, linting, and containerized testing
-- **Go 1.24+** (optional) — only needed if running the backend locally without Docker
+- **Go 1.26+** (optional) — only needed if running the backend locally without Docker
 
 ### Local development
 

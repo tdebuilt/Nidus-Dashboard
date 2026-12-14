@@ -21,6 +21,7 @@ Environment variables:
 | `NIDUS_PORT` | `3777` | Server port |
 | `NIDUS_DB_PATH` | `/data/nidus.db` | Database file path |
 | `NIDUS_BASE_URL` | `http://localhost:3777` | Public URL |
+| `NIDUS_TRUSTED_PROXIES` | none | Address or CIDR range of your reverse proxy, comma-separated |
 | `NIDUS_ENABLE_DOCS` | `false` | Swagger UI at `/api/docs/` |
 
 Port `3777` serves the interface and the API. Port `1984` is the go2rtc API for camera streaming, managed
@@ -35,6 +36,13 @@ server:
 database:
   path: /data/nidus.db
 ```
+
+### Behind a reverse proxy
+
+Set `NIDUS_TRUSTED_PROXIES` to the address your proxy connects from (for example `172.18.0.2` or
+`172.18.0.0/16`), or `server.trusted_proxies` in `config.yaml`. Nidus then reads the address of each visitor in
+`X-Forwarded-For`. Without it, the header is ignored and all visitors share the same limit of login attempts:
+the log says so on the first request. Do not list a range that other machines use, they could forge their address.
 
 ### Using the GitHub Container Registry image
 
@@ -124,7 +132,7 @@ Every push to any branch and every pull request triggers:
 
 ### Prerequisites
 
-- Go 1.24+
+- Go 1.26+
 - Node.js 20+
 - Rust (for desktop builds only)
 

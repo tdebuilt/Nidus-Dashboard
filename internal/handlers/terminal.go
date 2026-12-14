@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/gorilla/websocket"
 	"golang.org/x/crypto/ssh"
@@ -22,6 +23,9 @@ import (
 	"github.com/tdebuilt/nidus/internal/database"
 	"github.com/tdebuilt/nidus/internal/models"
 )
+
+// sshDialTimeout bounds the TCP connection to an SSH server.
+const sshDialTimeout = 10 * time.Second
 
 // TerminalHandler handles SSH terminal WebSocket proxy requests.
 type TerminalHandler struct {
@@ -37,6 +41,9 @@ type terminalConfig struct {
 	Password   string `json:"password"`
 	FontSize   int    `json:"font_size"`
 	Scrollback int    `json:"scrollback"`
+	HostKey    string `json:"host_key"`
+
+	raw string // config as stored, to detect a concurrent change
 }
 
 // terminalMsg is a message sent from the browser to the terminal WebSocket.
@@ -72,7 +79,12 @@ func (h *TerminalHandler) HandleWS(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	sshClient, session, err := dialSSH(cfg)
+	sshClient, session, err := dialSSH(cfg, hostKeyPolicy{
+		known: cfg.HostKey,
+		save: func(key string) error {
+			return h.saveHostKey(r.Context(), widgetID, cfg.raw, key)
+		},
+	})
 	if err != nil {
 		msg := classifyDialError(err, cfg.Host, cfg.Port)
 		slog.Error("terminal: SSH dial failed",
@@ -228,6 +240,7 @@ func (h *TerminalHandler) loadTerminalConfig(ctx context.Context, widgetID int64
 	if err := json.Unmarshal([]byte(widget.Config), &cfg); err != nil {
 		return terminalConfig{}, errors.New("invalid widget config")
 	}
+	cfg.raw = widget.Config
 	if cfg.Host == "" || cfg.Username == "" {
 		return terminalConfig{}, errors.New("SSH host and username required")
 	}
@@ -271,13 +284,15 @@ func (h *TerminalHandler) maybeDecryptPassword(
 }
 
 // dialSSH establishes an SSH connection using the widget terminal config.
-func dialSSH(cfg terminalConfig) (*ssh.Client, *ssh.Session, error) {
+func dialSSH(cfg terminalConfig, hostKey hostKeyPolicy) (*ssh.Client, *ssh.Session, error) {
 	addr := net.JoinHostPort(cfg.Host, strconv.Itoa(cfg.Port))
 
 	config := &ssh.ClientConfig{
-		User:            cfg.Username,
-		Auth:            []ssh.AuthMethod{ssh.Password(cfg.Password)},
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(), //nolint:gosec // self-hosted LAN
+		User:              cfg.Username,
+		Auth:              []ssh.AuthMethod{ssh.Password(cfg.Password)},
+		HostKeyCallback:   hostKey.check,
+		HostKeyAlgorithms: hostKey.algorithms(),
+		Timeout:           sshDialTimeout,
 	}
 
 	client, err := ssh.Dial("tcp", addr, config)
@@ -305,6 +320,11 @@ func classifyDialError(err error, host string, port int) string {
 	target := net.JoinHostPort(host, strconv.Itoa(port))
 	msg := err.Error()
 	lower := strings.ToLower(msg)
+
+	var keyChanged *hostKeyChangedError
+	if errors.As(err, &keyChanged) {
+		return target + ": " + keyChanged.Error()
+	}
 
 	switch {
 	case strings.Contains(lower, "unable to authenticate"):

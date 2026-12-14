@@ -31,7 +31,10 @@ func (h *WidgetsHandler) encryptTerminalConfig(ctx context.Context, config strin
 	if err != nil {
 		return "", err
 	}
-	delete(cfg, "_encrypted") // only the server may set it
+	// Only the server may set these. Typing the password again also forgets the
+	// server key, which is how a new one gets accepted.
+	delete(cfg, "_encrypted")
+	delete(cfg, "host_key")
 
 	pw, _ := cfg["password"].(string)
 	if pw == "" || pw == maskedPassword {
@@ -87,6 +90,10 @@ func (h *WidgetsHandler) updatedTerminalConfig(ctx context.Context, widgetID int
 
 	cfg["password"] = storedPassword
 	cfg["_encrypted"] = stored["_encrypted"]
+	delete(cfg, "host_key")
+	if key, ok := stored["host_key"]; ok {
+		cfg["host_key"] = key
+	}
 	return marshalTerminalConfig(cfg)
 }
 
@@ -117,6 +124,7 @@ func maskTerminalConfig(config string) string {
 		return "{}"
 	}
 	delete(cfg, "_encrypted")
+	delete(cfg, "host_key")
 	if pw, _ := cfg["password"].(string); pw != "" {
 		cfg["password"] = maskedPassword
 	}

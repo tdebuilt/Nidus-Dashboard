@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/tdebuilt/Nidus-Dashboard/actions/workflows/test.yml/badge.svg)](https://github.com/tdebuilt/Nidus-Dashboard/actions/workflows/test.yml)
-[![Go](https://img.shields.io/badge/Go-1.24+-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Go](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/tdebuilt/Nidus-Dashboard/pkgs/container/nidus-dashboard)
 [![Help Wanted: Translations](https://img.shields.io/badge/help%20wanted-translations-purple)](./docs/TRANSLATING.md)
